@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Sky Dive: jetpack over the city</title>
   <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, doing flips and barrel rolls, collecting glowing orbs and neon rings, and dodging birds and drones. A day and night cycle turns the skyline into a neon city at night. Similar to flight and stunt games; third-person jetpack flight sim." />
-  <script type="module" crossorigin src="./assets/index-DfEed83C.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BDeYHUJp.css">
+  <script type="module" crossorigin src="./index-DsR4hCsE.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-BDeYHUJp.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -47,7 +47,10 @@
         <select id="city-select"></select>
       </label>
       <label>Google Maps API key <small>(Map Tiles API · stored only in this browser)</small>
-        <input id="api-key" type="password" placeholder="Paste key, or leave empty for the practice city" autocomplete="off" />
+        <input id="api-key" type="password" placeholder="Paste a Google key (optional)" autocomplete="off" />
+      </label>
+      <label>or Cesium ion access token <small>(free account · uses Google 3D Tiles from your ion Asset Depot, else OSM Buildings)</small>
+        <input id="ion-token" type="password" placeholder="Paste an ion token (optional)" autocomplete="off" />
       </label>
       <p id="menu-error" class="hidden"></p>
       <div class="row">
