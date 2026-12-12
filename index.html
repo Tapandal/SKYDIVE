@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sky Dive: jetpack over the city</title>
+  <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, doing flips and barrel rolls, collecting glowing orbs and neon rings, and dodging birds and drones. A day and night cycle turns the skyline into a neon city at night. Similar to flight and stunt games; third-person jetpack flight sim." />
+  <script type="module" crossorigin src="./assets/index-DfEed83C.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BDeYHUJp.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="tl">
+      <div id="score">0</div>
+      <div id="best">BEST 0</div>
+      <div id="combo"></div>
+    </div>
+    <div id="tr">
+      <div id="city"></div>
+      <div id="clock"></div>
+    </div>
+    <div id="ring-pointer"><div class="arrow">▲</div><div id="ring-dist"></div></div>
+    <div id="feed"></div>
+    <div id="bl">
+      <div class="label">FUEL <span id="fuel-state"></span></div>
+      <div id="fuel"><div id="fuel-fill"></div></div>
+      <div id="stats"><span id="speed">0</span> km/h · <span id="alt">0</span> m AGL</div>
+    </div>
+    <div id="hint">H: controls · Esc/P: pause</div>
+    <div id="attrib"></div>
+    <div id="help" class="hidden">
+      <b>Flight</b> W thrust towards where you look · Mouse/Arrows look · Space climb/jump · Ctrl or C dive · A/D strafe · S brake · Shift boost<br/>
+      <b>Stunts</b> F front flip · R back flip · Q/E barrel rolls · Space near a wall = wall kick · land on rooftops to bank combos<br/>
+      <b>World</b> N day/night · T (hold) fast-forward time · M mute
+    </div>
+  </div>
+
+  <div id="loading" class="hidden"><div class="spinner"></div><div id="loading-text">Loading city…</div></div>
+
+  <div id="menu">
+    <div class="panel">
+      <h1>SKY DIVE</h1>
+      <p class="sub">Jetpack flight and stunts over real cities</p>
+      <label>City
+        <select id="city-select"></select>
+      </label>
+      <label>Google Maps API key <small>(Map Tiles API · stored only in this browser)</small>
+        <input id="api-key" type="password" placeholder="Paste key, or leave empty for the practice city" autocomplete="off" />
+      </label>
+      <p id="menu-error" class="hidden"></p>
+      <div class="row">
+        <button id="play">FLY</button>
+        <button id="practice" class="ghost">Practice city (no key)</button>
+      </div>
+      <div class="controls">
+        <div><kbd>W</kbd> thrust where you look</div><div><kbd>Mouse</kbd>/<kbd>←→↑↓</kbd> look &amp; steer</div>
+        <div><kbd>Space</kbd> climb · jump · wall kick</div><div><kbd>Ctrl</kbd>/<kbd>C</kbd> dive</div>
+        <div><kbd>Shift</kbd> boost</div><div><kbd>A</kbd>/<kbd>D</kbd> strafe · <kbd>S</kbd> brake</div>
+        <div><kbd>F</kbd>/<kbd>R</kbd> front/back flip</div><div><kbd>Q</kbd>/<kbd>E</kbd> barrel roll</div>
+        <div><kbd>N</kbd> day/night · <kbd>T</kbd> time</div><div><kbd>M</kbd> mute · <kbd>Esc</kbd> pause</div>
+      </div>
+      <p class="tip">Grab gold orbs and fly through neon rings to refuel. Chain tricks inside 3 s to build a multiplier, then land on a rooftop to bank it ×1.5. Birds and drones break your combo. With no fuel you glide.</p>
+    </div>
+  </div>
+</body>
+</html>
