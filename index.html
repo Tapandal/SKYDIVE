@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Sky Dive: jetpack over the city</title>
-  <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, collecting glowing orbs and rings for points over a realistic daytime city. A relaxed third-person jetpack flight sim." />
-  <script type="module" crossorigin src="./index-2DgHQ_qj.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-BMdRd1vN.css">
+  <meta name="claude:search" content="A 3D browser game where a pilot flies a twin-turbine jetpack over a city, flying through rings for points over a realistic daytime city. A relaxed third-person jetpack flight sim." />
+  <script type="module" crossorigin src="./index-CqqkJ_z0.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-ClxbkPfE.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -20,7 +22,9 @@
     <div id="tr">
       <div id="city"></div>
       <div id="clock"></div>
+      <div id="now-playing"></div>
     </div>
+    <div id="place"><span id="place-area"></span><span id="place-bldg"></span></div>
     <div id="ring-pointer"><div class="arrow">▲</div><div id="ring-dist"></div></div>
     <div id="feed"></div>
     <div id="bl">
@@ -31,7 +35,7 @@
     <div id="hint">H: controls · Esc/P: pause</div>
     <div id="attrib"></div>
     <div id="help" class="hidden">
-      <b>Fly</b> W forward (towards where you look) · Mouse or Arrow keys look and steer · Space up · C or Ctrl down · A/D sideways · S brake · Shift boost · B booster mode · X hover lock · hold C over a roof to land and refuel · M mute
+      <b>Fly</b> W forward (towards where you look) · Mouse or Arrow keys look and steer · Space up · C or Ctrl down · A/D sideways · S brake · Shift boost · B booster mode · X hover lock · hold C over a roof to land and refuel · M mute jets · N next radio station · Esc radio &amp; settings
     </div>
   </div>
 
@@ -41,7 +45,8 @@
       <p class="sub">You landed. Run over.</p>
       <div class="go-score">Score <b id="go-score">0</b> · Best <b id="go-best">0</b></div>
       <div class="row"><button id="restart">FLY AGAIN</button></div>
-      <p class="tip">Press Enter or R to restart. Tip: grab gold orbs and rings to refuel, and press X to hold still in the air.</p>
+      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof. Landscape works best.</p>
+      <p class="tip">Press Enter or R to restart. Tip: fly through rings to refuel, and press X to hold still in the air.</p>
     </div>
   </div>
 
@@ -54,26 +59,43 @@
       <label>City
         <select id="city-select"></select>
       </label>
+      <p id="key-note"></p>
+      <details id="keys-box">
+      <summary>Map keys (Google or Cesium)</summary>
       <label>Google Maps API key <small>(Map Tiles API · stored only in this browser)</small>
         <input id="api-key" type="password" placeholder="Paste a Google key (optional)" autocomplete="off" />
       </label>
       <label>or Cesium ion access token <small>(free account · uses Google 3D Tiles from your ion Asset Depot, else OSM Buildings)</small>
         <input id="ion-token" type="password" placeholder="Paste an ion token (optional)" autocomplete="off" />
       </label>
+      </details>
       <p id="menu-error" class="hidden"></p>
       <div class="row">
         <button id="play">FLY</button>
         <button id="practice" class="ghost">Practice city (no key)</button>
+      </div>
+      <div id="radio-box">
+        <div class="radio-head">LIVE RADIO <small id="radio-status"></small></div>
+        <select id="radio-select"><option value="">Loading stations…</option></select>
+        <div class="radio-row">
+          <button id="radio-prev" class="ghost small" title="Previous station">◀</button>
+          <button id="radio-play" class="ghost small">▶ PLAY</button>
+          <button id="radio-next" class="ghost small" title="Next station">▶▶</button>
+          <label class="lock"><input id="radio-lock" type="checkbox" /> Lock station</label>
+          <input id="radio-vol" type="range" min="0" max="1" step="0.05" title="Radio volume" />
+        </div>
       </div>
       <div class="controls">
         <div><kbd>W</kbd> fly forward</div><div><kbd>Mouse</kbd>/<kbd>←→↑↓</kbd> look &amp; steer</div>
         <div><kbd>Space</kbd> go up</div><div><kbd>C</kbd>/<kbd>Ctrl</kbd> go down</div>
         <div><kbd>Shift</kbd> boost</div><div><kbd>A</kbd>/<kbd>D</kbd> sideways · <kbd>S</kbd> brake</div>
         <div><kbd>X</kbd> hover lock (hold still)</div><div><kbd>B</kbd> booster mode (W = full speed)</div>
-        <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute · <kbd>Esc</kbd> pause</div>
+        <div><kbd>K</kbd> jets off: drop onto a roof to rest &amp; refuel (or hold <kbd>C</kbd>)</div><div><kbd>M</kbd> mute jets · <kbd>N</kbd> next radio station</div><div><kbd>Esc</kbd> pause (radio &amp; settings)</div>
       </div>
-      <p class="tip">Fly over the city and collect gold orbs and rings for points. Follow the ring courses (the arrow points to the next ring) and chain them for streak points. They also refill your fuel, and so does resting on a rooftop. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
+      <p class="touch-tip">Phone controls: left stick flies (push up) and turns, drag on the right side to look, UP / DOWN / BOOST buttons, HOVER holds still, JETS cuts the engines to drop onto a roof. Landscape works best.</p>
+      <p class="tip">Fly over the city and through the rings for points. Each ring course leads to a different part of the city (the arrow points to the next ring); chain them for streak points. Green bonus rings are scattered all over the city. Rings refill your fuel, and so does resting on a rooftop. Area and building names show at the top while you fly over a real city. Zip close past birds and drones for near-miss points, but don't hit them. If fuel runs out you fall and land, and the run is over.</p>
     </div>
   </div>
+  <script src="./config.js"></script>
 </body>
 </html>
